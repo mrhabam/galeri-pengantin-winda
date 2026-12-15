@@ -8,6 +8,8 @@ use App\Http\Controllers\Staff\OperasionalController;
 
 // Rute Publik (Tanpa Login)
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/katalog', [HomeController::class, 'katalog'])->name('katalog');
+Route::post('/konsultasi', [HomeController::class, 'kirimPesan'])->name('konsultasi.kirim');
 
 // Rute Autentikasi
 Route::middleware('guest')->group(function () {

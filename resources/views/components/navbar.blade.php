@@ -5,8 +5,10 @@
         </a>
 
         <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-600">
+            <a href="{{ route('home') }}" class="hover:text-amber-700 transition">Beranda</a>
             <a href="{{ route('home') }}#tentang" class="hover:text-amber-700 transition">Profil Galeri</a>
-            <a href="{{ route('home') }}#katalog" class="hover:text-amber-700 transition">Katalog Ready Sewa</a>
+            <a href="{{ route('katalog') }}" class="hover:text-amber-700 transition">Katalog Lengkap</a>
+            <a href="{{ route('home') }}#kontak" class="hover:text-amber-700 transition">Kontak</a>
         </nav>
 
         <div class="flex items-center gap-3">
