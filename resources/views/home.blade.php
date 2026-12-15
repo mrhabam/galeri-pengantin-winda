@@ -66,7 +66,7 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 @foreach($produkUnggulan as $item)
-                    <x-service-card
+                    <x-product-card
                         :nama="$item['nama']"
                         :kategori="$item['kategori']"
                         :harga="$item['harga']"
