@@ -17,17 +17,21 @@
     {{-- Grid Semua Katalog --}}
     <section class="py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                @foreach($semuaLayanan as $item)
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+                @forelse($semuaLayanan as $item)
                     <x-product-card
-                        :nama="$item['nama']"
-                        :kategori="$item['kategori']"
-                        :harga="$item['harga']"
-                        :stok="$item['stok']"
-                        :kelengkapan="$item['kelengkapan']"
-                        :gambar="$item['gambar']"
+                        :nama="$item->nama_produk"
+                        :kategori="$item->nama_kategori ?? 'Gaun Pengantin'"
+                        :harga="$item->harga_sewa"
+                        :stok="$item->stok"
+                        :kelengkapan="$item->deskripsi ?? ''"
+                        :gambar="$item->foto ? asset($item->foto) : asset('images/1.png')"
                     />
-                @endforeach
+                @empty
+                    <div class="col-span-full text-center py-10 text-stone-500">
+                        Belum ada data katalog yang tersedia.
+                    </div>
+                @endforelse
             </div>
         </div>
     </section>
