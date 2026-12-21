@@ -10,6 +10,12 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        $this->call([
+            KategoriPaketSeeder::class,
+            LokasiFotoSeeder::class,
+            PaketFotoSeeder::class,
+        ]);
+        
         User::create([
             'nama_lengkap' => 'Ibu Winda (Owner)',
             'email' => 'admin@galeriwinda.test',
@@ -35,6 +41,13 @@ class DatabaseSeeder extends Seeder
             'no_hp' => '081234567892',
             'alamat' => 'Ende, NTT',
             'role' => 'customer',
+        ]);
+        
+        $this->call([
+            GaleriFotoSeeder::class,
+            BookingSeeder::class,
+            PembayaranSeeder::class,
+            TestimoniSeeder::class,
         ]);
     }
 }
