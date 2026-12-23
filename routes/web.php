@@ -1,10 +1,11 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PaketFotoController;
 use App\Http\Controllers\Staff\OperasionalController;
+use Illuminate\Support\Facades\Route;
 
 // Rute Publik (Tanpa Login)
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -27,3 +28,6 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 Route::middleware(['auth', 'role:admin,staff'])->prefix('staff')->name('staff.')->group(function () {
     Route::get('/jadwal-operasional', [OperasionalController::class, 'index'])->name('jadwal');
 });
+
+// Rute CRUD Master Data Paket Foto (H9)
+Route::resource('paket-foto', PaketFotoController::class);
